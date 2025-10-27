@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div>
+      <input type="text" />
+    </div>
+    <script>
+      // Debouncing
+      const input = document.querySelector("input");
+    //   let timerId = null;
+    //   input.addEventListener("input", () => {
+    //     clearTimeout(timerId);
+    //     timerId = setTimeout(() => {
+    //       console.log(input.value);
+    //     }, 1000);
+    //   });
+//Throttling
+
+function throttle(callback, delay) {
+    let lastTime = 0;
+    return function (...args) {
+        const now = Date.now();
+        if (now - lastTime >= delay) {
+            lastTime = now;
+            callback(...args);
+        }
+    };
+}
+
+input.addEventListener('input', throttle(function () {
+    console.log(input.value);
+}, 2000));
+    
+    </script>
+  </body>
+</html>

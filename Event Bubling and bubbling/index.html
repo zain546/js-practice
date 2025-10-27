@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Delegation Example</title>
+    <style>
+        .todo-item {
+            padding: 10px;
+            margin: 5px;
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .delete-btn {
+            background-color: #ff4444;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+        .completed {
+            background-color: #90EE90;
+            text-decoration: line-through;
+        }
+    </style>
+</head>
+<body>
+    <h2>Todo List with Event Delegation</h2>
+    
+    <input type="text" id="todoInput" placeholder="Enter a new todo">
+    <button onclick="addTodo()">Add Todo</button>
+    
+    <!-- Parent container where event delegation will be implemented -->
+    <div id="todoList">
+        <div class="todo-item">
+            <span>Buy groceries</span>
+            <button class="delete-btn">Delete</button>
+        </div>
+        <div class="todo-item">
+            <span>Walk the dog</span>
+            <button class="delete-btn">Delete</button>
+        </div>
+    </div>
+
+    <script>
+        const todoList = document.getElementById('todoList');
+        const todoInput = document.getElementById('todoInput');
+
+        // Event delegation - adding single event listener to parent
+        todoList.addEventListener('click', function(e) {
+            // Handle delete button clicks
+            if (e.target.classList.contains('delete-btn')) {
+                e.target.parentElement.remove();
+            }
+            
+            // Handle todo item clicks (for toggling complete status)
+            if (e.target.tagName === 'SPAN') {
+                e.target.parentElement.classList.toggle('completed');
+            }
+        });
+
+        // Function to add new todos
+        function addTodo() {
+            const todoText = todoInput.value.trim();
+            if (todoText) {
+                const todoItem = document.createElement('div');
+                todoItem.className = 'todo-item';
+                todoItem.innerHTML = `
+                    <span>${todoText}</span>
+                    <button class="delete-btn">Delete</button>
+                `;
+                todoList.appendChild(todoItem);
+                todoInput.value = '';
+            }
+        }
+    </script>
+</body>
+</html>
